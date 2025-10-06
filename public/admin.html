@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PISO WiFi Vendo - Admin Panel</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-cogs"></i>
+                    <h1>PISO WiFi Admin Panel</h1>
+                </div>
+                <div class="header-actions">
+                    <button id="refreshBtn" class="btn btn-primary">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                    <a href="/" class="btn btn-secondary">
+                        <i class="fas fa-home"></i>
+                        Back to Portal
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <!-- Statistics Dashboard -->
+            <section class="stats-section">
+                <h2>System Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalCodes">0</h3>
+                            <p>Total Codes</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon active">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="activeCodes">0</h3>
+                            <p>Active Codes</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon devices">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalDevices">0</h3>
+                            <p>Connected Devices</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon today">
+                            <i class="fas fa-calendar-day"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="todayCodes">0</h3>
+                            <p>Today's Codes</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Code Generation Section -->
+            <section class="generation-section">
+                <h2>Generate New Code</h2>
+                <div class="generation-card">
+                    <div class="generation-form">
+                        <div class="form-group">
+                            <label for="adminToken">Admin Token:</label>
+                            <input type="password" id="adminToken" placeholder="Enter admin token" value="admin123">
+                        </div>
+                        <button id="generateBtn" class="btn btn-generate">
+                            <i class="fas fa-plus-circle"></i>
+                            Generate Code
+                        </button>
+                    </div>
+                    <div class="generated-code" id="generatedCode" style="display: none;">
+                        <div class="code-display">
+                            <h3>Generated Code:</h3>
+                            <div class="code-value" id="codeValue"></div>
+                            <div class="code-info">
+                                <p><strong>Expires:</strong> <span id="codeExpires"></span></p>
+                                <p><strong>Max Devices:</strong> 2</p>
+                            </div>
+                            <button id="copyCodeBtn" class="btn btn-copy">
+                                <i class="fas fa-copy"></i>
+                                Copy Code
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Codes Section -->
+            <section class="codes-section">
+                <h2>Recent Codes</h2>
+                <div class="codes-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchCodes" placeholder="Search codes...">
+                    </div>
+                    <div class="filter-controls">
+                        <select id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="active">Active Only</option>
+                            <option value="expired">Expired Only</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="codes-table-container">
+                    <table class="codes-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Created</th>
+                                <th>Expires</th>
+                                <th>Devices</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="codesTableBody">
+                            <!-- Codes will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- System Logs Section -->
+            <section class="logs-section">
+                <h2>System Logs</h2>
+                <div class="logs-container">
+                    <div class="log-entry">
+                        <span class="log-time">[2024-01-01 12:00:00]</span>
+                        <span class="log-level info">INFO</span>
+                        <span class="log-message">System initialized successfully</span>
+                    </div>
+                    <div class="log-entry">
+                        <span class="log-time">[2024-01-01 12:01:00]</span>
+                        <span class="log-level success">SUCCESS</span>
+                        <span class="log-message">Code ABC12345 generated</span>
+                    </div>
+                    <div class="log-entry">
+                        <span class="log-time">[2024-01-01 12:02:00]</span>
+                        <span class="log-level warning">WARNING</span>
+                        <span class="log-message">Code XYZ67890 expired</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="admin-footer">
+            <p>&copy; 2025 PISO WiFi Vendo System - Admin Panel</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Modal for Code Details -->
+    <div class="modal" id="codeModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Code Details</h3>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Code details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-script.js"></script>
+</body>
+</html>
